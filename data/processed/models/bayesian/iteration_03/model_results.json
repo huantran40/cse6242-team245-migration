@@ -1,0 +1,59 @@
+{
+  "run_id": "iteration_03",
+  "year_basis": "approximate_move_year",
+  "baseline_years": [
+    2016,
+    2017,
+    2018,
+    2019
+  ],
+  "training_years": [
+    2020
+  ],
+  "test_year": 2021,
+  "test_irs_filing_period": {
+    "irs_origin_filing_year": 2021,
+    "irs_destination_filing_year": 2022
+  },
+  "rent_year": 2019,
+  "posterior": {
+    "prior": "Normal(0, prior_sd)",
+    "prior_sd": 0.1,
+    "posterior_mode": 0.01798183628433527,
+    "posterior_mean": 0.017981852476826855,
+    "posterior_sd": 0.00016670728572791847,
+    "credible_interval_95": [
+      0.017654291284876843,
+      0.01830777727291703
+    ],
+    "probability_beta_positive": 1.0,
+    "integration_points": 2001,
+    "integration_bounds": [
+      0.01631476348865927,
+      0.019648909080011275
+    ],
+    "boundary_relative_density": 1.9922789566532133e-22,
+    "coarse_grid_mean_difference": 1.8388068845354155e-15
+  },
+  "ordinary_fit": {
+    "beta_per_100_usd": 0.017981886258439772,
+    "exp_beta": 1.0181445338158057,
+    "normalized_score": -3.783448615186411e-13,
+    "iterations": 42,
+    "training_individuals": 6924770,
+    "training_route_years": 2539,
+    "training_origin_years": 51,
+    "training_years": [
+      2020
+    ]
+  },
+  "evaluated_routes": 2538,
+  "baseline_mae_pp": 0.18413828775783367,
+  "ordinary_rent_mae_pp": 0.17908634894830708,
+  "bayesian_mae_pp": 0.17908634871685986,
+  "bayesian_relative_mae_reduction_pct": 2.743557085540941,
+  "states_bayesian_better": 29,
+  "states_baseline_better": 22,
+  "migration_input_sha256": "6467fb040d3b14fd862383ae16de03a5b28f0ad11e34a57e029670f8d93420ae",
+  "rent_input_sha256": "c823c7831003a7ab5763ae13013cb94df731ed04021906f6426b1ecc000b193a"
+}

@@ -1,0 +1,52 @@
+year,state,state_fips,state_name,median_gross_rent_usd,margin_of_error_90_usd
+2019,AL,01,Alabama,807,9
+2019,AK,02,Alaska,1201,37
+2019,AZ,04,Arizona,1101,8
+2019,AR,05,Arkansas,742,10
+2019,CA,06,California,1614,7
+2019,CO,08,Colorado,1369,14
+2019,CT,09,Connecticut,1177,13
+2019,DE,10,Delaware,1116,22
+2019,DC,11,District of Columbia,1603,45
+2019,FL,12,Florida,1238,7
+2019,GA,13,Georgia,1049,9
+2019,HI,15,Hawaii,1651,49
+2019,ID,16,Idaho,880,16
+2019,IL,17,Illinois,1020,8
+2019,IN,18,Indiana,840,7
+2019,IA,19,Iowa,808,9
+2019,KS,20,Kansas,862,10
+2019,KY,21,Kentucky,773,10
+2019,LA,22,Louisiana,866,10
+2019,ME,23,Maine,870,16
+2019,MD,24,Maryland,1401,12
+2019,MA,25,Massachusetts,1360,15
+2019,MI,26,Michigan,888,7
+2019,MN,27,Minnesota,1016,14
+2019,MS,28,Mississippi,777,12
+2019,MO,29,Missouri,834,8
+2019,MT,30,Montana,831,25
+2019,NE,31,Nebraska,859,12
+2019,NV,32,Nevada,1168,12
+2019,NH,33,New Hampshire,1147,27
+2019,NJ,34,New Jersey,1376,9
+2019,NM,35,New Mexico,847,14
+2019,NY,36,New York,1309,9
+2019,NC,37,North Carolina,931,8
+2019,ND,38,North Dakota,804,22
+2019,OH,39,Ohio,813,6
+2019,OK,40,Oklahoma,814,10
+2019,OR,41,Oregon,1185,14
+2019,PA,42,Pennsylvania,951,7
+2019,RI,44,Rhode Island,1043,29
+2019,SC,45,South Carolina,922,12
+2019,SD,46,South Dakota,769,24
+2019,TN,47,Tennessee,904,8
+2019,TX,48,Texas,1091,5
+2019,UT,49,Utah,1098,15
+2019,VT,50,Vermont,980,25
+2019,VA,51,Virginia,1254,16
+2019,WA,53,Washington,1359,14
+2019,WV,54,West Virginia,727,14
+2019,WI,55,Wisconsin,867,6
+2019,WY,56,Wyoming,822,33

@@ -1,0 +1,32 @@
+{
+  "fit": {
+    "beta_per_100_usd": 0.021629964708154148,
+    "exp_beta": 1.0218655881706187,
+    "normalized_score": 9.314895074358697e-13,
+    "iterations": 41,
+    "training_individuals": 6924781,
+    "training_routes": 2540
+  },
+  "baseline_years": [
+    2017,
+    2018,
+    2019
+  ],
+  "train_year": 2021,
+  "test_year": 2022,
+  "rent_year": 2019,
+  "baseline_routes": 2540,
+  "evaluated_routes": 2539,
+  "origins": 51,
+  "baseline_mae_pp": 0.20084755733018014,
+  "rent_mae_pp": 0.1934366914495409,
+  "relative_mae_reduction_pct": 3.6897963705161074,
+  "baseline_origin_average_mae_pp": 0.20091649808736414,
+  "rent_origin_average_mae_pp": 0.19355548900177774,
+  "states_rent_better": 30,
+  "states_baseline_better": 21,
+  "winner": "rent",
+  "migration_input_sha256": "6467fb040d3b14fd862383ae16de03a5b28f0ad11e34a57e029670f8d93420ae",
+  "rent_input_sha256": "c823c7831003a7ab5763ae13013cb94df731ed04021906f6426b1ecc000b193a",
+  "report_url": "https://drive.google.com/file/d/141TbwwkdFosfq55FVMS4G6E4aE6yuCkZ/view"
+}

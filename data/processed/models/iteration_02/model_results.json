@@ -1,0 +1,45 @@
+{
+  "run_id": "iteration_02",
+  "year_basis": "approximate_move_year",
+  "fit": {
+    "beta_per_100_usd": 0.015064266326817233,
+    "exp_beta": 1.015178304300021,
+    "normalized_score": 1.283478947873934e-13,
+    "iterations": 43,
+    "training_individuals": 13885877,
+    "training_route_years": 5077,
+    "training_origin_years": 102,
+    "training_years": [
+      2020,
+      2021
+    ]
+  },
+  "baseline_years": [
+    2017,
+    2018,
+    2019
+  ],
+  "training_years": [
+    2020,
+    2021
+  ],
+  "test_year": 2022,
+  "test_irs_filing_period": {
+    "irs_origin_filing_year": 2022,
+    "irs_destination_filing_year": 2023
+  },
+  "rent_year": 2019,
+  "baseline_routes": 2539,
+  "evaluated_routes": 2536,
+  "origins": 51,
+  "baseline_mae_pp": 0.15440523174300055,
+  "rent_mae_pp": 0.15286754802395436,
+  "relative_mae_reduction_pct": 0.9958753998734899,
+  "baseline_origin_average_mae_pp": 0.15468831564097477,
+  "rent_origin_average_mae_pp": 0.15314550396138588,
+  "states_rent_better": 27,
+  "states_baseline_better": 24,
+  "winner": "rent",
+  "migration_input_sha256": "6467fb040d3b14fd862383ae16de03a5b28f0ad11e34a57e029670f8d93420ae",
+  "rent_input_sha256": "c823c7831003a7ab5763ae13013cb94df731ed04021906f6426b1ecc000b193a"
+}
