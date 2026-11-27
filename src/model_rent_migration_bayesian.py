@@ -17,7 +17,7 @@ from pathlib import Path
 from model_rent_migration import (
     DEFAULT_RENTS, add_period_columns, available_baseline_years,
     evaluate, filing_period, fit_poisson, make_baseline, read_migration,
-    read_rents, shares, training_groups, write_csv, write_report,
+    read_rents, shares, training_groups, write_csv, write_log,
 )
 from project_paths import MODELS, PROCESSED
 
@@ -186,7 +186,7 @@ def run(migration, rents_path, output, prior_sd=.1):
                     baseline_share=r['baseline_share']) for o,g in groups.items() for r in g])
     (output/'model_results.json').write_text(json.dumps(summary,indent=2)+'\n')
     interval = posterior['credible_interval_95']
-    write_report(output/'RESULTS.md', 'bayesian_results.md',
+    write_log(output/'RESULTS.txt', 'bayesian_results.txt',
                  baseline_start=min(baseline_years), baseline_end=max(baseline_years),
                  baseline_mae=bmae, ordinary_mae=ordinary_mae, bayesian_mae=bayes_mae,
                  reduction=summary['bayesian_relative_mae_reduction_pct'],

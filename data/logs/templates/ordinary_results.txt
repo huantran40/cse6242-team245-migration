@@ -1,0 +1,19 @@
+Model: Poisson rent model
+Year convention: {label}
+Historical baseline years: {baseline_start}-{baseline_end}
+Training years: {training_years}
+Test year: {test_year}
+Test IRS filing period: {irs_origin}-{irs_destination}
+Rent data: ACS 2019 median gross rent
+
+Mean absolute route-share error (percentage points; lower is better):
+Historical baseline: {baseline_mae:.9f}
+Rent model: {rent_mae:.9f}
+Error reduction versus baseline (%): {reduction:.4f}
+Origins with lower error than baseline: {states_rent_better} of {origins}
+Evaluated routes: {routes:,}
+
+Rent coefficient per $100 monthly savings: {beta:.9f}
+Unnormalized route-weight multiplier per $100: {multiplier:.9f}
+Fit: Poisson score equation, SciPy Brent solver
+Predicted counts use observed outbound totals; total departures are not forecast.

@@ -13,7 +13,7 @@ from scipy.stats import dirichlet_multinomial, multinomial
 from model_rent_migration import (
     DEFAULT_RENTS, STATES, add_period_columns, available_baseline_years, evaluate,
     filing_period, fit_poisson, make_baseline, read_migration, read_rents, shares,
-    training_groups, write_csv, write_report,
+    training_groups, write_csv, write_log,
 )
 from project_paths import MODELS, PROCESSED
 
@@ -177,7 +177,7 @@ def run(migration, rents_path, output):
     for name,rows in tables.items():
         write_csv(output/name,rows)
     (output/'model_results.json').write_text(json.dumps(summary,indent=2)+'\n')
-    write_report(output/'RESULTS.md','dirichlet_results.md',baseline_start=min(years),baseline_end=max(years),
+    write_log(output/'RESULTS.txt','dirichlet_results.txt',baseline_start=min(years),baseline_end=max(years),
                  baseline_mae=baseline_mae,ordinary_mae=ordinary_mae,dirichlet_mae=dm_mae,
                  reduction=summary['relative_mae_reduction_pct'],routes=len(routes),
                  states_baseline=summary['states_better_than_baseline'],states_ordinary=summary['states_better_than_ordinary'],

@@ -13,7 +13,7 @@ from scipy.stats import betabinom, nbinom, poisson
 from model_rent_migration import (
     DEFAULT_RENTS, STATES, add_period_columns, available_baseline_years, evaluate,
     filing_period, fit_poisson, make_baseline, read_migration, read_rents, shares,
-    training_groups, write_csv, write_report,
+    training_groups, write_csv, write_log,
 )
 from project_paths import MODELS, PROCESSED
 
@@ -203,7 +203,7 @@ def run(migration, rents_path, output, dirichlet_path):
     for name,rows in tables.items():
         write_csv(output/name,rows)
     (output/'model_results.json').write_text(json.dumps(summary,indent=2)+'\n')
-    write_report(output/'RESULTS.md','negbinom_results.md',baseline_start=min(years),baseline_end=max(years),
+    write_log(output/'RESULTS.txt','negbinom_results.txt',baseline_start=min(years),baseline_end=max(years),
                  baseline_mae=bmae,ordinary_mae=pmae,negbinom_mae=nmae,
                  dirichlet_mae=f'{dm["dirichlet_mae_pp"]:.9f}' if dm else 'Not compared',
                  reduction=summary['relative_mae_reduction_pct'],routes=len(routes),

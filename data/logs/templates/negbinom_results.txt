@@ -1,0 +1,23 @@
+Model: Negative binomial (NB2) rent model
+Year convention: approximate moving years
+Historical baseline years: {baseline_start}-{baseline_end}
+Training year: 2020
+Test year: 2021
+Test IRS filing period: 2021-2022
+Rent data: ACS 2019 median gross rent
+
+Mean absolute route-share error (percentage points; lower is better):
+Historical baseline: {baseline_mae:.9f}
+Poisson rent model: {ordinary_mae:.9f}
+Dirichlet-multinomial rent model: {dirichlet_mae}
+Negative binomial rent model: {negbinom_mae:.9f}
+Error reduction versus baseline (%): {reduction:.4f}
+Origins with lower error than baseline: {states_baseline} of 51
+Origins with lower error than Poisson rent model: {states_ordinary} of 51
+Evaluated routes: {routes:,}
+
+Rent coefficient per $100 monthly savings: {beta:.9f}
+NB2 dispersion alpha: {alpha:.9f}
+Count variance: mean + alpha * mean squared
+Fit: SciPy maximum likelihood with normalized count means
+Predicted counts use observed outbound totals; total departures are not forecast.

@@ -1,5 +1,0 @@
-model,mae_pp,reduction_vs_historical_pct,mean_test_log_score_per_origin
-historical_multinomial,0.18413828775783367,0.0,-1280.6425191359322
-ordinary_rent_multinomial,0.17908634894827014,2.7435569598689353,-1214.2115210250822
-historical_dirichlet_multinomial,0.18413828775783367,0.0,-312.99360533930144
-rent_dirichlet_multinomial,0.17900913288576356,2.785490695349371,-311.9618557015788
