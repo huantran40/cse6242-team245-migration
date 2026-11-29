@@ -1,4 +1,4 @@
-"""Offline checks for database integrity and the public CSV contract."""
+"""inputs: synthetic migration files. outputs: database and csv validation checks."""
 import csv
 import importlib.util
 from pathlib import Path
@@ -15,6 +15,7 @@ spec.loader.exec_module(pipeline)
 
 class PipelineTests(unittest.TestCase):
     def test_county_export_and_preserved_slices(self):
+        """inputs: synthetic records. outputs: checked migration behavior."""
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             db = pipeline.connect(root / 'migration.sqlite3')
@@ -39,17 +40,20 @@ class PipelineTests(unittest.TestCase):
                 pipeline.export_flows(db, root / 'missing.csv', 'county', 2018, 2020)
 
     def test_source_urls(self):
+        """inputs: synthetic records. outputs: checked migration behavior."""
         self.assertTrue(pipeline.source_url('state', 2016).endswith('stateoutflow1617.csv'))
         self.assertTrue(pipeline.source_url('state', 2022).endswith('stateoutflow2223.csv'))
+        self.assertTrue(pipeline.source_url('state', 2023).endswith('stateoutflow2324.csv'))
         with self.assertRaises(ValueError):
-            pipeline.source_url('state', 2023)
+            pipeline.source_url('state', 2024)
 
     def test_multiple_periods(self):
+        """inputs: synthetic records. outputs: checked migration behavior."""
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             db = pipeline.connect(root / 'migration.sqlite3')
             self.addCleanup(db.close)
-            source = ROOT / 'examples/synthetic_stateoutflow.csv'
+            source = ROOT / 'data/examples/synthetic_stateoutflow.csv'
             for year in (2018, 2019):
                 pipeline.ingest(db, source, 'state', year, year + 1)
             output = root / 'states.csv'
@@ -58,11 +62,12 @@ class PipelineTests(unittest.TestCase):
                 self.assertEqual({r['year'] for r in csv.DictReader(handle)}, {'2019', '2020'})
 
     def test_ingestion_export_and_rollback(self):
+        """inputs: synthetic records. outputs: checked migration behavior."""
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             db = pipeline.connect(root / 'migration.sqlite3')
             self.addCleanup(db.close)
-            source = ROOT / 'examples/synthetic_stateoutflow.csv'
+            source = ROOT / 'data/examples/synthetic_stateoutflow.csv'
             pipeline.ingest(db, source, 'state', 2022, 2023)
             pipeline.ingest(db, source, 'state', 2022, 2023)
             self.assertEqual(db.execute('SELECT count(*) FROM migration_records').fetchone()[0], 6)

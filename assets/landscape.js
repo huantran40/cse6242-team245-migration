@@ -11,7 +11,7 @@ const regions = [
   ['West', '#63ede0', 'CA NV UT CO WY ID MT OR WA AK HI'],
   ['Midwest', '#c3fc0d', 'ND SD NE KS MN IA MO WI IL IN MI OH']
 ]
-const ui = {model: 'pre', selected: 'CA', threshold: 1000, adaptive: true, animate: true, predictor: 'rent'}
+const ui = {model: 'pre', selected: 'CA', threshold: 1000, adaptive: true, animate: true, predictor: 'rent', invertOrbit: false}
 const defaultView = {yaw: -Math.PI / 10, tilt: Math.PI / 6}
 const defaultCamera = {scale: .94, x: 685 * .06, y: 450 * .06, ...defaultView}
 const camera = {...defaultCamera}
@@ -613,10 +613,11 @@ function bindCamera() {
   svg.onkeydown = event => {
     if (event.target !== svg || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return
     event.preventDefault()
-    if (event.key === 'ArrowLeft') camera.yaw += .12
-    if (event.key === 'ArrowRight') camera.yaw -= .12
-    if (event.key === 'ArrowUp') camera.tilt = Math.min(1.45, camera.tilt + .08)
-    if (event.key === 'ArrowDown') camera.tilt = Math.max(.04, camera.tilt - .08)
+    const direction = ui.invertOrbit ? -1 : 1
+    if (event.key === 'ArrowLeft') camera.yaw += .12 * direction
+    if (event.key === 'ArrowRight') camera.yaw -= .12 * direction
+    if (event.key === 'ArrowUp') camera.tilt = Math.max(.04, Math.min(1.45, camera.tilt + .08 * direction))
+    if (event.key === 'ArrowDown') camera.tilt = Math.max(.04, Math.min(1.45, camera.tilt - .08 * direction))
     scheduleView()
   }
   svg.onpointerdown = event => {
@@ -683,8 +684,9 @@ function bindCamera() {
       camera.y = drag.startY + dy * factor
       applyCamera()
     } else {
-      camera.yaw = drag.yaw - dx * .006
-      camera.tilt = Math.max(.04, Math.min(1.45, drag.tilt - dy * .004))
+      const direction = ui.invertOrbit ? -1 : 1
+      camera.yaw = drag.yaw - dx * .006 * direction
+      camera.tilt = Math.max(.04, Math.min(1.45, drag.tilt - dy * .004 * direction))
       scheduleView()
     }
   }
@@ -771,6 +773,8 @@ async function init() {
     ui.animate = !ui.animate
     updateMotion()
   }
+  $('invertOrbit').checked = ui.invertOrbit
+  $('invertOrbit').onchange = event => { ui.invertOrbit = event.target.checked }
   $('zoomIn').onclick = () => zoom(1.2)
   $('zoomOut').onclick = () => zoom(1 / 1.2)
   $('zoomReset').onclick = () => {

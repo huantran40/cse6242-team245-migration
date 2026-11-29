@@ -207,3 +207,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, #landscape:focu
 .importance-table { margin-top: 14px; max-width: 620px; }
 
 .model-summary > h3 { margin-top: 16px; }
+
+.orbit-toggle { position: absolute; bottom: 7px; left: 5px; display: flex; align-items: center; gap: 7px; padding: 5px 9px; border: 1px solid #52617d; border-radius: 2px; background: #202a3ce8; color: var(--ink); font-size: 11px; cursor: pointer; }
+.orbit-toggle input { appearance: none; width: 27px; height: 15px; margin: 0; border: 1px solid #73819c; border-radius: 10px; background: #131a28; cursor: pointer; }
+.orbit-toggle input::before { content: ''; display: block; width: 9px; height: 9px; margin: 2px; border-radius: 50%; background: var(--muted); }
+.orbit-toggle input:checked { border-color: var(--accent); }
+.orbit-toggle input:checked::before { transform: translateX(12px); background: var(--accent); }
+@media (max-width: 500px) { .view-tools { bottom: 43px; } }

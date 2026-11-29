@@ -1,0 +1,10 @@
+# local settings
+.DS_Store
+
+# python caches
+__pycache__/
+*.py[cod]
+
+# local environments
+.venv/
+venv/
