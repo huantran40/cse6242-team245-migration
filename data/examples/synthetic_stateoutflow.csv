@@ -1,0 +1,7 @@
+y1_statefips,y2_statefips,y2_state,y2_state_name,n1,n2,agi
+01,96,AL,AL Total Migration-US and Foreign,100,200,3000
+01,01,AL,AL Non-migrants,500,1000,20000
+01,06,CA,California,20,35,1200
+06,01,AL,Alabama,-1,-1,-1
+06,08,CO,Colorado,30,50,-500
+01,57,FR,Foreign,10,20,200

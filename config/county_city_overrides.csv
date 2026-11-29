@@ -1,0 +1,5 @@
+county_fips,representative_city,reason,source
+49035,Salt Lake City,Representative city agrees with the published county seat,https://countyatlas.org/data
+49049,Provo,Representative city agrees with the published county seat,https://countyatlas.org/data
+06059,Anaheim,Recognizable largest-city label preferred over county seat Santa Ana,https://en.wikipedia.org/wiki/Orange_County%2C_California
+11001,Washington,District is itself the city; county-equivalent label,https://countyatlas.org/data
