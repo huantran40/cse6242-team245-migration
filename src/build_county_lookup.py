@@ -1,4 +1,4 @@
-"""Build county labels from CountyAtlas/Wikidata seats plus documented overrides."""
+"""inputs: county references and overrides. outputs: county labels and lookup table."""
 import csv
 import hashlib
 import json
@@ -18,6 +18,7 @@ POPULATION_URL = 'https://www2.census.gov/programs-surveys/popest/datasets/2020-
 
 
 def load_populations():
+    """inputs: census population file. outputs: place population index."""
     path = RAW['geography'] / 'sub-est2023.csv'
     if not path.exists():
         with urlopen(POPULATION_URL, timeout=60) as response:
@@ -37,7 +38,8 @@ def load_populations():
 
 
 def seat_population(record, seat, populations):
-    # Vermont county seats refer to towns, not smaller same-named villages.
+    # match vermont seats to towns
+    """inputs: county record, seat, population index. outputs: seat population."""
     level = '061' if record['state_fips'] == '50' else '162'
     matches = populations.get((record['state_fips'], level, seat.casefold()), [])
     if level == '061':
@@ -48,7 +50,7 @@ def seat_population(record, seat, populations):
 
 
 def choose_label(record, populations=None):
-    """Use the largest named seat when a county has more than one."""
+    """inputs: county record and populations. outputs: representative city and selection method."""
     seats = sorted({s.strip() for s in record['county_seat'].split(';') if s.strip()}, key=str.casefold)
     if seats:
         if len(seats) == 1:
@@ -57,7 +59,7 @@ def choose_label(record, populations=None):
         tied = seat_population(record, ranked[0], populations) == seat_population(record, ranked[1], populations)
         note = 'Selected the most populous county seat using 2023 Census population estimates'
         if tied:
-            note += '; equal populations resolved alphabetically'
+            note += '. Equal populations resolved alphabetically'
         return ranked[0], note
     name = record['name'].strip()
     suffixes = {'city': ' city', 'city (independent)': ' city',
@@ -68,6 +70,7 @@ def choose_label(record, populations=None):
 
 
 def build():
+    """inputs: county sources, overrides, migration database. outputs: lookup csv and database table."""
     source = RAW['geography'] / 'countyatlas_counties.csv'
     if not source.exists():
         with urlopen(URL, timeout=60) as response:
@@ -91,7 +94,7 @@ def build():
                                       city,method]))
     db = sqlite3.connect(DATABASE)
     try:
-        # Preserve historical identifiers present in migration data, including former CT counties.
+        # retain historical county identifiers
         for os, oc, ds, dc, name in db.execute('''SELECT origin_state_fips,origin_county_fips,
             destination_state_fips,destination_county_fips,counterpart_name FROM migration_records
             JOIN datasets ON datasets.id=dataset_id WHERE geography='county' ORDER BY destination_year DESC'''):
@@ -120,7 +123,9 @@ def build():
         ordered = [rows[key] for key in sorted(rows)]
         output = PROCESSED['geography'] / 'county_lookup.csv'
         with output.open('w',newline='',encoding='utf-8') as handle:
-            writer=csv.DictWriter(handle,fieldnames=FIELDS); writer.writeheader(); writer.writerows(ordered)
+            writer = csv.DictWriter(handle, fieldnames=FIELDS)
+            writer.writeheader()
+            writer.writerows(ordered)
         with db:
             db.execute('DROP TABLE IF EXISTS county_lookup')
             db.execute('CREATE TABLE county_lookup (' + ','.join(f'{f} TEXT' + (' PRIMARY KEY' if f=='county_fips' else '') for f in FIELDS) + ')')

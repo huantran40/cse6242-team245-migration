@@ -1,0 +1,3 @@
+test_year,training_years,parameters,mae,rmse,r2,net_mae,net_direction_accuracy,evaluated_routes,evaluated_net_pairs
+2022,"2020,2021","{""max_depth"": null, ""max_features"": 0.6, ""min_samples_leaf"": 1, ""n_estimators"": 200}",359.2855031446541,873.7592207434259,0.9750882172901091,371.41667191188037,0.7638668779714739,2544,1271
+2023,"2020,2021,2022","{""max_depth"": null, ""max_features"": 0.6, ""min_samples_leaf"": 1, ""n_estimators"": 200}",351.6260306242638,874.4411284461848,0.9718583526773226,361.76233883647797,0.7519809825673535,2547,1272

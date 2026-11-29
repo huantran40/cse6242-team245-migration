@@ -1,75 +1,42 @@
 # Interstate Migration
 
-Process IRS migration data and compare historical migration patterns with rent-based predictions.
+Predict IRS state-to-state migration with separate pre-COVID and post-COVID random forests.
 
-## Usage
+## Run
 
-Use Python 3.11 or newer. Run commands from the repository root after installing dependencies:
+Python 3.12 or newer. Run from the repository root.
 
 ```bash
 python -m pip install -r requirements.txt
+python src/prepare_model_data.py
+python src/model_random_forest.py --run-name random_forest_02
 ```
 
-## Migration data
+Pre-COVID: 2016-2019. Post-COVID: 2020-2023. Years approximate moves using destination filing year minus one. Counts represent individuals on matched tax returns.
 
-```bash
-python src/process_irs.py --geography both --start-year 2017 --end-year 2023
-```
+Predictors: rent gap, origin population, destination population, distance, shared border. Rents and populations match the approximate year. The 2020 rents are experimental ACS estimates.
 
-Input: IRS state and county outflow CSVs, downloaded or reused from `data/raw/state_flows/` and `data/raw/county_flows/`.
+## Inputs and outputs
 
-Output: `data/database/migration.sqlite3` and CSVs in `data/processed/state_flows/` and `data/processed/county_flows/`.
-
-CSV columns: `year,origin,destination,count`. Year means destination filing year. Count means individuals. State identifiers are postal abbreviations. County identifiers are five-digit FIPS codes. Blank counts are suppressed or unavailable.
-
-Add `--export-only` to export from the existing database without downloading or ingesting data.
-
-## County labels
-
-```bash
-python src/build_county_lookup.py
-```
-
-Input: Migration database, `config/county_city_overrides.csv`, CountyAtlas county records, and Census 2023 population estimates. Reference downloads are cached in `data/raw/geography/`.
-
-Output: `county_lookup.csv` and `county_lookup_audit.json` in `data/processed/geography/`, plus the database's `county_lookup` table.
-
-## State rents
-
-```bash
-python src/download_state_rents.py
-```
-
-Input: Census ACS 2019 median gross rent data, downloaded or reused from `data/raw/rent/acs_2019/`.
-
-Output: `state_rents_2019.csv` and `rent_sources.json` in `data/processed/rent/`.
-
-## Migration models
-
-All models use `data/processed/state_flows/state_to_state_2017-2023.csv`, `data/processed/rent/state_rents_2019.csv`, and their templates in `data/logs/templates/`.
-
-The default baseline pools all available pre-2020 years. Models train on 2020 and predict 2021. These are approximate moving years, calculated as destination filing year minus one. Predicted counts use observed outbound totals.
-
-Run the models separately:
-
-```bash
-python src/model_rent_migration.py
-python src/model_rent_migration_bayesian.py
-python src/model_rent_migration_dirichlet.py
-python src/model_rent_migration_negbinom.py
-```
-
-| Script | Model | Output folder under data/processed/models/ |
+| Script | Inputs | Outputs |
 | --- | --- | --- |
-| model_rent_migration.py | Poisson | iteration_03_scipy/ |
-| model_rent_migration_bayesian.py | Bayesian | bayesian/iteration_03_scipy/ |
-| model_rent_migration_dirichlet.py | Dirichlet-multinomial | dirichlet/iteration_04/ |
-| model_rent_migration_negbinom.py | Negative binomial | negbinom/iteration_05/ |
+| `process_irs.py` | IRS state or county outflows | SQLite database and flow CSVs |
+| `download_state_rents.py` | Census rent files | Annual state rent CSV |
+| `prepare_model_data.py` | IRS flows and Census predictors | `data/processed/state_flows/model_panel_2016-2023.csv` and predictor CSVs |
+| `model_random_forest.py` | Model panel | Models, predictions, grid scores, and importance under `data/processed/models/<run-name>/` and `data/logs/<run-name>.txt` |
+| `prepare_visualization.py` | Saved forests and latest prepared state predictors | Prediction JSON and compressed browser models in `data/processed/visualization/` |
+| `build_county_lookup.py` | County references, overrides, database | County lookup CSV and database table |
+| `project_paths.py` | Repository location | Shared paths |
 
-Each writes prediction and evaluation CSVs, `model_results.json`, and `RESULTS.txt`. Bayesian output also includes coefficient posterior densities. Dirichlet output includes dispersion statistics.
+Scripts are under `src/`. Models are saved as `pre/model.joblib` and `post/model.joblib`, each with `model.json`. The included models are in `data/processed/models/random_forest/`. Each run needs a new name.
 
-The Poisson script also writes `data/processed/rent/state_rent_gaps_2019.csv` and stores rents, rent gaps, predictions, and evaluations in SQLite. The negative binomial script optionally reads the Dirichlet model's results for comparison.
+County files are retained. The archived page is `index_archived_1.html`.
 
-Use `--run-name NAME` to select a new output folder when rerunning a model.
+## Visualization
 
-`src/project_paths.py` supplies shared folder paths based on the repository location. It has no data inputs or generated files.
+```bash
+python src/prepare_visualization.py
+python -m http.server 8765
+```
+
+Open `http://localhost:8765/`. Both models start with the same latest prepared inputs. Select a state, set the flow threshold, choose a model, and choose a height variable. Ctrl-drag a state to change its rent or population. The value field provides the same edit by keyboard. Reset buttons restore the baseline. These are model scenarios without a forecast year. Use `--model-run NAME` to export another saved model run.

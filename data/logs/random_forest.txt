@@ -1,0 +1,45 @@
+Model: random forest
+Pre-COVID years: 2016-2019
+Post-COVID years: 2020-2023
+Year: approximate moving year, destination filing year minus one
+Target: IRS individuals on matched tax returns
+Predictors: rent gap, origin population, destination population, distance, shared border
+Rows: reported current-year counts with complete predictors
+Grid search: 36 configurations, selected by validation MAE
+Validation: last training year, with earlier years used for fitting
+Tests: two latest eligible years per period, trained on earlier years only
+Final models: refitted on the full period after evaluation
+Rents: annual ACS median gross rent, experimental estimates for 2020
+Predictor timing: same approximate year as the migration count
+IRS matching method changes at approximate moving year 2022
+Importance: percent increase in held-out MAE after shuffling each predictor
+Importance values do not sum to 100 and do not measure causal effects
+
+PERFORMANCE
+period      mae      rmse     r2  net_mae  net_direction_accuracy  evaluated_routes  evaluated_net_pairs test_years
+   pre 394.0507 1057.4876 0.9636 355.3834                  0.7704              5092                 2542  2018,2019
+  post 355.4535  874.1004 0.9736 366.5876                  0.7579              5091                 2543  2022,2023
+
+YEARLY PERFORMANCE
+period  test_year      mae  net_mae  net_direction_accuracy
+   pre       2018 401.1888 266.8235                  0.7838
+   pre       2019 386.9182 443.8040                  0.7571
+  post       2022 359.2855 371.4167                  0.7639
+  post       2023 351.6260 361.7623                  0.7520
+
+VARIABLE IMPORTANCE
+period                feature  relative_error_increase_pct
+   pre destination_population                     536.5118
+   pre      origin_population                     527.5791
+   pre          shared_border                     213.3908
+   pre            distance_km                     206.7327
+   pre           rent_gap_100                     101.3992
+  post destination_population                     610.5043
+  post      origin_population                     590.2210
+  post            distance_km                     228.9449
+  post          shared_border                     202.4032
+  post           rent_gap_100                     111.1186
+
+FINAL PARAMETERS
+pre: {"max_depth": null, "max_features": 1.0, "min_samples_leaf": 1, "n_estimators": 500}
+post: {"max_depth": null, "max_features": 0.6, "min_samples_leaf": 1, "n_estimators": 500}

@@ -1,0 +1,32 @@
+{
+  "model": "random_forest",
+  "period": "post",
+  "features": [
+    "rent_gap_100",
+    "origin_population",
+    "destination_population",
+    "distance_km",
+    "shared_border"
+  ],
+  "fitted_years": [
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "fit_rows": 10186,
+  "parameters": {
+    "max_depth": null,
+    "max_features": 0.6,
+    "min_samples_leaf": 1,
+    "n_estimators": 500
+  },
+  "random_state": 245,
+  "criterion": "squared_error",
+  "bootstrap": true,
+  "year_basis": "approximate moving year = destination filing year minus one",
+  "count_units": "individuals on matched IRS tax returns",
+  "rent_gap_units": "origin minus destination monthly rent, divided by 100",
+  "distance_units": "great-circle kilometers between Census state representative points",
+  "sklearn_version": "1.9.1"
+}
