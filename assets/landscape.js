@@ -613,10 +613,10 @@ function bindCamera() {
   svg.onkeydown = event => {
     if (event.target !== svg || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return
     event.preventDefault()
-    if (event.key === 'ArrowLeft') camera.yaw -= .12
-    if (event.key === 'ArrowRight') camera.yaw += .12
-    if (event.key === 'ArrowUp') camera.tilt = Math.max(.04, camera.tilt - .08)
-    if (event.key === 'ArrowDown') camera.tilt = Math.min(1.45, camera.tilt + .08)
+    if (event.key === 'ArrowLeft') camera.yaw += .12
+    if (event.key === 'ArrowRight') camera.yaw -= .12
+    if (event.key === 'ArrowUp') camera.tilt = Math.min(1.45, camera.tilt + .08)
+    if (event.key === 'ArrowDown') camera.tilt = Math.max(.04, camera.tilt - .08)
     scheduleView()
   }
   svg.onpointerdown = event => {
@@ -683,8 +683,8 @@ function bindCamera() {
       camera.y = drag.startY + dy * factor
       applyCamera()
     } else {
-      camera.yaw = drag.yaw + dx * .006
-      camera.tilt = Math.max(.04, Math.min(1.45, drag.tilt + dy * .004))
+      camera.yaw = drag.yaw - dx * .006
+      camera.tilt = Math.max(.04, Math.min(1.45, drag.tilt - dy * .004))
       scheduleView()
     }
   }

@@ -9,8 +9,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from model_random_forest import FEATURES
-from project_paths import MODELS, PROCESSED, ROOT
+from project_paths import FEATURES, MODELS, PROCESSED, ROOT
 
 
 def write_forest(model, path):

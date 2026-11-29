@@ -279,9 +279,9 @@
         };
 
         Promise.all([
-            d3.csv("data/processed/state_flows/state_to_state_2017-2024.csv"),
-            d3.csv("data/processed/geography/county_lookup.csv"),
-            d3.csv("data/processed/county_flows/county_to_county_2017-2023.csv"),
+            d3.csv("../data/processed/state_flows/state_to_state_2017-2024.csv"),
+            d3.csv("../data/processed/geography/county_lookup.csv"),
+            d3.csv("../data/processed/county_flows/county_to_county_2017-2023.csv"),
             d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json")
         ]).then(([csvState, csvLookup, csvCounty, topoData]) => {
             stateData = csvState.map(d => ({ year: +d.year, origin: d.origin, destination: d.destination, count: +d.count }));

@@ -14,10 +14,8 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import GridSearchCV, ParameterGrid
 from threadpoolctl import threadpool_limits
 
-from project_paths import LOGS, MODELS, PROCESSED
+from project_paths import FEATURES, LOGS, MODELS, PROCESSED
 
-FEATURES = ['rent_gap_100', 'origin_population', 'destination_population',
-            'distance_km', 'shared_border']
 GRID = dict(n_estimators=[200, 500], max_depth=[8, 16, None],
             min_samples_leaf=[1, 5, 20], max_features=[.6, 1.0])
 SEED = 245
